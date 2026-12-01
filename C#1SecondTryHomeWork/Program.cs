@@ -4,9 +4,8 @@
     {
         static void Main(string[] args)
         {
-           
-                
-         
+            delegate void BotMessage(string message);
+
         }
     }
 }
