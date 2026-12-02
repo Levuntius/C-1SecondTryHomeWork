@@ -3,27 +3,30 @@
     using System;
     using System.Text;
 
-    delegate int MathOperation(int a, int b);
+    delegate void SmartHomeRoutine();
 
-    class Task1
+    class Task2
     {
-        static int Add(int a, int b) => a + b;
-        static int Subtract(int a, int b) => a - b;
-        static int Multiply(int a, int b) => a * b;
+        static void TurnOnLights() => Console.WriteLine("Свет включён");
+        static void MakeCoffee() => Console.WriteLine("Кофе сварен");
+        static void PlayMusic() => Console.WriteLine("Играет бодрая музыка");
 
         static void Main()
         {
             Console.OutputEncoding = Encoding.UTF8;
             Console.InputEncoding = Encoding.UTF8;
 
-            MathOperation op = Add;
-            Console.WriteLine($"Сумма: {op(10, 5)}");
+            SmartHomeRoutine goodMorning = TurnOnLights;
+            goodMorning += MakeCoffee;
+            goodMorning += PlayMusic;
 
-            op = Subtract;
-            Console.WriteLine($"Разность: {op(10, 5)}");
+            Console.WriteLine("--- Будний день ---");
+            goodMorning();
 
-            op = Multiply;
-            Console.WriteLine($"Произведение: {op(10, 5)}");
+            goodMorning -= MakeCoffee;
+
+            Console.WriteLine("--- Выходной день ---");
+            goodMorning();
         }
     }
 }
