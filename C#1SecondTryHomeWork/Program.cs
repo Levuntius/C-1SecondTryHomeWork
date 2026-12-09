@@ -1,11 +1,26 @@
 ﻿namespace C_1SecondTryHomeWork
 {
-    internal class Program
-    {
-        static void Main(string[] args)
-        {
-            
+    using System;
 
+    class Program
+    {
+        static void Main()
+        {
+            Console.OutputEncoding = System.Text.Encoding.UTF8;
+        Console.InputEncoding = System.Text.Encoding.UTF8;
+        
+        static void DownloadGame(string gameName, Action onComplete)
+        {
+            Console.WriteLine($"Загрузка {gameName} началась...");
+            Console.WriteLine("Загрузка завершена!");
+
+
+            onComplete?.Invoke();
+        }
+
+            DownloadGame("Cyberpunk 2077", () => Console.WriteLine("Создаем ярлык на рабочем столе и запускаем игру!");
+            
         }
     }
+
 }
