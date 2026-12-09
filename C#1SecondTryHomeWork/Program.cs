@@ -1,7 +1,5 @@
 ﻿namespace C_1SecondTryHomeWork
 {
-    using System;
-
     
     static void Main(string[] args)
     {
