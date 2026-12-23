@@ -14,13 +14,29 @@
 
             Predicate<int> isReadyForRaid = level => level >= 20;
 
-            List<int> raidTeam = playerLevels.FindAll(isReadyForRaid);
+            List<int> raidTeam = playerLevels.FindAll(level => level >= 20);
 
             Console.WriteLine("Игроки, подходящие для рейда (уровень 20+)");
             foreach (int lvl in raidTeam)
             {
                 Console.WriteLine($" Игрок {lvl} уровня");
             }
+
+            List<string> strings = new List<string>();
+            var result = strings
+                .Where(s => s.StartsWith('!'))
+                .Where(s => s.Length > 5)
+                .ToList();
+        }
+
+        static bool IsReadyForRaid(int level)
+        {
+            return level >= 20;
+        }
+
+        static bool IsNotReadyForRaid(int level)
+        {
+            return level < 20;
         }
     }
 
